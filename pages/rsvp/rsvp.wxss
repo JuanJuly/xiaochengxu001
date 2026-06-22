@@ -1,0 +1,179 @@
+/* pages/rsvp/rsvp.wxss */
+
+.page {
+  min-height: 100vh;
+  background: var(--cream);
+}
+
+.page-header {
+  padding: 40rpx 36rpx 16rpx;
+  text-align: center;
+}
+
+.ph-title {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 20rpx 0 8rpx;
+  letter-spacing: 4rpx;
+}
+
+.ph-sub {
+  font-size: 24rpx;
+  color: var(--ink-light);
+  letter-spacing: 4rpx;
+}
+
+/* ========== 表单 ========== */
+.fg {
+  margin-bottom: 36rpx;
+}
+
+.fg.last { margin-bottom: 0; }
+
+.fg-label {
+  font-size: 26rpx;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 14rpx;
+}
+
+.fg-input {
+  height: 84rpx;
+  background: #FAF5EF;
+  border-radius: var(--radius-sm);
+  padding: 0 28rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+.fg-textarea {
+  min-height: 140rpx;
+  background: #FAF5EF;
+  border-radius: var(--radius-sm);
+  padding: 22rpx 28rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+  width: calc(100% - 56rpx);
+}
+
+.ph-muted {
+  color: var(--ink-muted);
+}
+
+/* ========== 步进器 ========== */
+.stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48rpx;
+}
+
+.step-btn {
+  width: 68rpx;
+  height: 68rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.step-btn:active { background: rgba(201, 168, 124, 0.06); }
+.step-btn.muted  { border-color: var(--border); }
+
+.step-line {
+  width: 24rpx;
+  height: 2rpx;
+  background: var(--gold);
+  border-radius: 1rpx;
+}
+
+.step-btn.muted .step-line { background: var(--ink-muted); }
+
+.step-plus-h,
+.step-plus-v {
+  position: absolute;
+  background: var(--gold);
+  border-radius: 1rpx;
+}
+
+.step-plus-h { width: 24rpx; height: 2rpx; }
+.step-plus-v { width: 2rpx; height: 24rpx; }
+
+.step-btn.muted .step-plus-h,
+.step-btn.muted .step-plus-v { background: var(--ink-muted); }
+
+.step-num {
+  font-size: 46rpx;
+  font-weight: 600;
+  color: var(--ink);
+  font-family: Georgia, serif;
+  min-width: 60rpx;
+  text-align: center;
+}
+
+/* ========== 单选框 ========== */
+.radio-pair {
+  display: flex;
+  gap: 24rpx;
+}
+
+.radio {
+  flex: 1;
+  height: 84rpx;
+  background: #FAF5EF;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  font-size: 28rpx;
+  color: var(--ink-light);
+  border: 2rpx solid transparent;
+  transition: all 0.2s;
+}
+
+.radio.on {
+  background: #FEFAF6;
+  border-color: var(--gold);
+  color: var(--gold-dark);
+  font-weight: 500;
+}
+
+.radio-outer {
+  width: 28rpx;
+  height: 28rpx;
+  border-radius: 50%;
+  border: 2rpx solid var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.radio.on .radio-outer {
+  border-color: var(--gold);
+}
+
+.radio-inner {
+  width: 14rpx;
+  height: 14rpx;
+  border-radius: 50%;
+  background: transparent;
+  transition: all 0.2s;
+}
+
+.radio.on .radio-inner {
+  background: var(--gold);
+}
+
+/* ========== 提交 ========== */
+.submit-area {
+  padding: 32rpx 36rpx 60rpx;
+}
+
+.submit-btn {
+  width: 100%;
+}

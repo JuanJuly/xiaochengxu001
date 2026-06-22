@@ -1,0 +1,92 @@
+<!-- pages/index/index.wxml -->
+
+<!-- ====== 开屏动画 ====== -->
+<view class="splash {{splashFadeOut ? 'splash-out' : ''}}" wx:if="{{splashVisible}}">
+  <view class="splash-inner">
+    <view class="splash-ring">
+      <view class="splash-ring-inner">
+        <text class="splash-amp">&amp;</text>
+      </view>
+    </view>
+    <view class="splash-names">{{couple.groom}}  &amp;  {{couple.bride}}</view>
+    <view class="splash-sub">诚邀您参加我们的婚礼</view>
+    <view class="splash-date">{{couple.date}}</view>
+  </view>
+</view>
+
+<!-- ====== 主内容 ====== -->
+<view class="page {{contentVisible ? 'page-show' : ''}}">
+
+  <!-- 顶部轮播 -->
+  <swiper class="hero" wx:if="{{swiperImages.length > 0}}" indicator-dots indicator-color="rgba(255,255,255,0.35)" indicator-active-color="#FFFFFF" autoplay circular interval="4500">
+    <block wx:for="{{swiperImages}}" wx:key="index">
+      <swiper-item>
+        <image class="hero-img" src="{{item}}" mode="aspectFill" />
+      </swiper-item>
+    </block>
+  </swiper>
+
+  <view class="hero" wx:else>
+    <view class="hero-fallback">
+      <view class="hero-gradient">
+        <view class="hero-text-area">
+          <view class="hero-names fade-up delay-1">{{couple.groom}} &amp; {{couple.bride}}</view>
+          <view class="hero-date fade-up delay-2">{{dateText}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 倒计时 -->
+  <view class="countdown-wrap fade-up delay-3">
+    <view class="countdown-card">
+      <view class="cd-days">
+        <text class="cd-num">{{countdown}}</text>
+        <text class="cd-unit">天</text>
+      </view>
+      <view class="cd-label">距离婚礼</view>
+    </view>
+  </view>
+
+  <!-- 导航入口 -->
+  <view class="nav-section fade-up delay-4">
+    <view class="nav-row">
+      <view class="nav-card" data-page="album" bindtap="goTo">
+        <view class="nav-card-icon album-icon"></view>
+        <view class="nav-card-label">婚礼相册</view>
+        <view class="nav-card-desc">我们的甜蜜瞬间</view>
+      </view>
+      <view class="nav-card" data-page="info" bindtap="goTo">
+        <view class="nav-card-icon info-icon"></view>
+        <view class="nav-card-label">婚礼信息</view>
+        <view class="nav-card-desc">时间 · 地点 · 流程</view>
+      </view>
+    </view>
+    <view class="nav-row single">
+      <view class="nav-card wide" data-page="rsvp" bindtap="goTo">
+        <view class="nav-card-icon rsvp-icon"></view>
+        <view class="nav-card-label">宾客回执</view>
+        <view class="nav-card-desc">请告诉我们您是否会到场</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部 -->
+  <view class="bottom-bar">
+    <view class="ornament">
+      <view class="ornament-dot"></view>
+    </view>
+    <view class="bottom-actions">
+      <view class="bottom-btn" bindtap="makeCall">
+        <view class="bb-icon phone-svg"></view>
+        <text>联系新人</text>
+      </view>
+      <view class="bottom-divider"></view>
+      <view class="bottom-btn" bindtap="toggleMusic">
+        <view class="bb-icon {{isPlaying ? 'music-on' : 'music-off'}}"></view>
+        <text>{{isPlaying ? '暂停音乐' : '播放音乐'}}</text>
+      </view>
+    </view>
+  </view>
+
+</view>

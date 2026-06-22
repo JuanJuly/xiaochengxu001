@@ -1,0 +1,95 @@
+<!-- pages/info/info.wxml -->
+<view class="page">
+
+  <view class="page-header fade-up">
+    <view class="ornament">
+      <view class="ornament-dot"></view>
+    </view>
+    <view class="ph-title">婚礼信息</view>
+    <view class="ph-sub">期待您的到来</view>
+  </view>
+
+  <!-- 时间地点 -->
+  <view class="card fade-up delay-1">
+    <view class="info-row">
+      <view class="info-dot time-dot"></view>
+      <view class="info-body">
+        <view class="info-label">时　间</view>
+        <view class="info-value">{{couple.date}}</view>
+        <view class="info-subtime">
+          <text>{{couple.time}}</text>
+          <text wx:if="{{couple.lunar}}" class="info-lunar">　农历{{couple.lunar}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="info-sep fade-up delay-1"></view>
+
+    <view class="info-row map-row" bindtap="openMap">
+      <view class="info-dot loc-dot"></view>
+      <view class="info-body">
+        <view class="info-label">地　点</view>
+        <view class="info-value">{{couple.venue}}</view>
+        <view class="info-subtime">{{couple.address}}</view>
+      </view>
+      <view class="info-arrow">→</view>
+    </view>
+
+    <view class="map-thumb fade-up delay-2">
+      <view class="map-thumb-inner" bindtap="openMap">
+        <view class="map-pin">
+          <view class="pin-head"></view>
+          <view class="pin-shadow"></view>
+        </view>
+        <view class="map-tip">点击导航到婚礼地点</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 流程 -->
+  <view class="card fade-up delay-3">
+    <view class="tl-header">婚礼流程</view>
+    <view class="timeline">
+      <view class="tl-item">
+        <view class="tl-left">
+          <view class="tl-dot"></view>
+          <view class="tl-line"></view>
+        </view>
+        <view class="tl-right">
+          <view class="tl-time">09:30</view>
+          <view class="tl-title">迎宾签到</view>
+          <view class="tl-desc">宾客到场签到入座</view>
+        </view>
+      </view>
+      <view class="tl-item">
+        <view class="tl-left">
+          <view class="tl-dot active"></view>
+          <view class="tl-line"></view>
+        </view>
+        <view class="tl-right">
+          <view class="tl-time">10:58</view>
+          <view class="tl-title">婚礼仪式</view>
+          <view class="tl-desc">交换戒指 · 誓词</view>
+        </view>
+      </view>
+      <view class="tl-item">
+        <view class="tl-left">
+          <view class="tl-dot"></view>
+        </view>
+        <view class="tl-right">
+          <view class="tl-time">12:00</view>
+          <view class="tl-title">婚宴开始</view>
+          <view class="tl-desc">享用佳肴 · 举杯同庆</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 电话 -->
+  <view class="call-area fade-up delay-4">
+    <view class="btn-primary call-btn" bindtap="makeCall">
+      <text>联系新人</text>
+    </view>
+  </view>
+
+</view>

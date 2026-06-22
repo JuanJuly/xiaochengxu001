@@ -1,0 +1,36 @@
+<!-- pages/album/album.wxml -->
+<view class="page">
+
+  <view class="page-header fade-up">
+    <view class="ornament">
+      <view class="ornament-dot"></view>
+    </view>
+    <view class="ph-title">我们的相册</view>
+    <view class="ph-sub">每一个瞬间都值得珍藏</view>
+  </view>
+
+  <view class="album-grid" wx:if="{{photos.length > 0}}">
+    <view
+      class="photo-item fade-up delay-{{index % 4}}"
+      wx:for="{{photos}}"
+      wx:key="index"
+      data-index="{{index}}"
+      bindtap="previewImage"
+    >
+      <image class="photo-img" src="{{item}}" mode="aspectFill" lazy-load />
+      <view class="photo-overlay">
+        <view class="overlay-plus"></view>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:else>
+    <view class="empty-frame">
+      <view class="empty-frame-inner"></view>
+    </view>
+    <view class="empty-title">即将上线</view>
+    <view class="empty-desc">我们的甜蜜照片正在准备中</view>
+    <view class="empty-hint">请在 pages/album/album.js 的 photos 中添加云存储图片链接</view>
+  </view>
+
+</view>

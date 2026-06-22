@@ -1,0 +1,81 @@
+<!-- pages/rsvp/rsvp.wxml -->
+<view class="page">
+
+  <view class="page-header fade-up">
+    <view class="ornament">
+      <view class="ornament-dot"></view>
+    </view>
+    <view class="ph-title">宾客回执</view>
+    <view class="ph-sub">请确认您的出席信息</view>
+  </view>
+
+  <view class="card fade-up delay-1">
+    <!-- 姓名 -->
+    <view class="fg">
+      <view class="fg-label">您的姓名</view>
+      <input class="fg-input" placeholder="请输入姓名" value="{{name}}" bindinput="inputName" maxlength="20" placeholder-class="ph-muted" />
+    </view>
+
+    <!-- 电话 -->
+    <view class="fg">
+      <view class="fg-label">手机号码</view>
+      <input class="fg-input" type="number" placeholder="请输入手机号" value="{{phone}}" bindinput="inputPhone" maxlength="11" placeholder-class="ph-muted" />
+    </view>
+
+    <!-- 人数 -->
+    <view class="fg">
+      <view class="fg-label">出席人数</view>
+      <view class="stepper">
+        <view class="step-btn {{attendees <= 1 ? 'muted' : ''}}" bindtap="minusAttendees">
+          <view class="step-line"></view>
+        </view>
+        <text class="step-num">{{attendees}}</text>
+        <view class="step-btn {{attendees >= 10 ? 'muted' : ''}}" bindtap="plusAttendees">
+          <view class="step-plus-h"></view>
+          <view class="step-plus-v"></view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 是否出席 -->
+    <view class="fg">
+      <view class="fg-label">是否出席</view>
+      <view class="radio-pair">
+        <view class="radio {{status === 'going' ? 'on' : ''}}" data-status="going" bindtap="selectStatus">
+          <view class="radio-outer">
+            <view class="radio-inner"></view>
+          </view>
+          <text>一定到场</text>
+        </view>
+        <view class="radio {{status === 'not_going' ? 'on' : ''}}" data-status="not_going" bindtap="selectStatus">
+          <view class="radio-outer">
+            <view class="radio-inner"></view>
+          </view>
+          <text>无法参加</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 忌口 -->
+    <view class="fg last">
+      <view class="fg-label">饮食忌口 / 备注</view>
+      <textarea
+        class="fg-textarea"
+        placeholder="如有忌口或特殊需求请在此说明"
+        value="{{dietary}}"
+        bindinput="inputDietary"
+        maxlength="200"
+        auto-height
+        placeholder-class="ph-muted"
+      />
+    </view>
+  </view>
+
+  <!-- 提交 -->
+  <view class="submit-area fade-up delay-2">
+    <button class="btn-primary submit-btn" bindtap="submitRSVP" loading="{{submitting}}" disabled="{{submitting}}">
+      {{submitting ? '提交中…' : '确认提交'}}
+    </button>
+  </view>
+
+</view>

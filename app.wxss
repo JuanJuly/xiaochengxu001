@@ -1,0 +1,123 @@
+/* app.wxss —— 婚礼邀请函 · 精修主题 */
+
+page {
+  --gold: #C9A87C;
+  --gold-dark: #B8935C;
+  --rose: #C0846A;
+  --blush: #F2E0D2;
+  --cream: #FDF8F4;
+  --white: #FFFFFF;
+  --ink: #3D2E28;
+  --ink-light: #8B7D75;
+  --ink-muted: #C4B8B0;
+  --border: #EDE5DE;
+  --radius-sm: 12rpx;
+  --radius: 20rpx;
+  --radius-lg: 28rpx;
+
+  background-color: var(--cream);
+  font-family: -apple-system, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  font-size: 28rpx;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ========== 卡片 ========== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  margin: 28rpx 36rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 32rpx rgba(60, 30, 10, 0.05);
+}
+
+/* ========== 操作按钮 ========== */
+.btn-primary {
+  background: linear-gradient(135deg, #C9A87C 0%, #B8865A 100%);
+  color: #FFFFFF;
+  border-radius: 48rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  padding: 22rpx 0;
+  border: none;
+  letter-spacing: 2rpx;
+  box-shadow: 0 8rpx 24rpx rgba(184, 134, 90, 0.28);
+  transition: all 0.2s;
+}
+
+.btn-primary::after { border: none; }
+
+.btn-primary:active {
+  transform: scale(0.97);
+  opacity: 0.9;
+}
+
+.btn-outline {
+  background: transparent;
+  color: var(--gold-dark);
+  border: 2rpx solid var(--gold);
+  border-radius: 48rpx;
+  font-size: 26rpx;
+  font-weight: 500;
+  padding: 18rpx 0;
+  letter-spacing: 2rpx;
+  transition: all 0.2s;
+}
+
+.btn-outline::after { border: none; }
+
+.btn-outline:active {
+  background: rgba(201, 168, 124, 0.06);
+}
+
+/* ========== 装饰分割线 ========== */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+}
+
+.ornament::before,
+.ornament::after {
+  content: '';
+  width: 64rpx;
+  height: 1rpx;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.ornament::after {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.ornament-dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+/* ========== 通用入场动画 ========== */
+.fade-in {
+  animation: fadeIn 0.6s ease both;
+}
+
+.fade-up {
+  animation: fadeUp 0.7s ease both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24rpx); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.delay-1 { animation-delay: 0.1s; }
+.delay-2 { animation-delay: 0.2s; }
+.delay-3 { animation-delay: 0.35s; }
+.delay-4 { animation-delay: 0.5s; }
